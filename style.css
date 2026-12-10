@@ -81,7 +81,7 @@ nav {
   background: var(--accent-light);
 }
 
-.nav-logo {
+/* .nav-logo {
   font-family: var(--font-display);
   font-size: 14px;
   font-weight: 500;
@@ -94,10 +94,9 @@ nav {
   display: flex;
   align-items: center;
   justify-content: center;
-  letter-spacing: 0.5px;
+  letter-spacing: 1px;
   transition: border-color 0.15s;
-}
-
+} */
 .nav-logo:hover { border-color: var(--accent); color: var(--accent); }
 
 .nav-links {
@@ -186,56 +185,6 @@ nav {
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.5rem;
-}
-
-.link-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 14px;
-  border: 1px solid var(--border);
-  border-radius: 100px;
-  font-size: 12.5px;
-  color: var(--muted);
-  text-decoration: none;
-  transition: border-color 0.15s, color 0.15s, background 0.15s;
-}
-
-.link-pill i,
-.link-pill::before {
-  display: inline-flex;
-  align-items: center;
-  margin-right: 0.5rem;
-}
-/* icon for cv feature */
-.link-pill--cv::before {
-  font-family: "Font Awesome 6 Free";
-  content: "\f15b"; /* file icon */
-  font-weight: 900;
-  align-self: right;
-}
-/* icon for linkedin feature */
-.link-pill--linkedin::before {
-  font-family: "Font Awesome 6 Brands";
-  content: "\f08c"; /* LinkedIn icon */
-  font-weight: 400;
-}
-/* icon for github feature */
-.link-pill--github::before {
-  font-family: "Font Awesome 6 Brands";
-  content: "\f09b"; /* GitHub icon */
-  font-weight: 400;
-}
-/* icon for email feature */
-.link-pill--email::before {
-  font-family: "Font Awesome 6 Free";
-  content: "\f0e0";
-  font-weight: 400;
-}
-
-.link-pill--theme::before {
-  font-family: "Font Awesome 6 Free";
-  content: "\f186";
-  font-weight: 900;
 }
 
 .link-pill--theme.theme-light::before {
