@@ -52,7 +52,7 @@ function updateSelectedStyles(container, activeBtn) {
   activeBtn.classList.add('selected');
 }
 
-// ---------- Drawing (placeholder) ----------
+// ---------- Drawing>(placeholder) ----------
 function drawPreview() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 

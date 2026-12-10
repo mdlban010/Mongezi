@@ -2,29 +2,61 @@
     <html lang="en">
     <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>T-Shirt Customizer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIPHAMANDLA MASONDO | Siphamandla Masondo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
     </head>
     <body>
-    <h1>Design your T-shirt</h1>
 
-    <div id="customizer">
-
-        <!-- Preview: the shirt + design will be drawn here later -->
-        <div id="preview">
-        <canvas id="shirt-canvas" width="600" height="600"></canvas>
-        </div>
-
-        <!-- Controls -->
-        <div id="controls">
-        <div id="colour-options"><h3>Colour</h3></div>
-        <div id="design-options"><h3>Design</h3></div>
-        <div id="size-options"><h3>Size</h3></div>
-        <button id="download-btn">Download</button>
-        </div>
-
+    <nav>
+    <a class="nav-logo" href="index.html">SM</a>
+    <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+    </ul>
+    <div class="nav-actions">
+        <button id="theme-toggle" class="link-pill link-pill--theme" type="button" aria-label="Toggle theme"></button>
     </div>
+    </nav>
 
-    <script src="script.js"></script>
+    <main>
+    <section class="hero">
+        <div class="hero-photo">
+        <img src="docs/images/masondo_profile_pic.png" alt="Siphamandla Masondo">
+        </div>
+        <h1 class="hero-name">Siphamandla Masondo</h1>
+        <p class="hero-description">
+        <span class="hero-line hero-line--first">Final Year (Honours) student in <strong>Civil Engineering</strong> at the University of Cape Town.</span>
+        <!-- <span class="hero-line hero-line--second">Highly motivated to pursue a career as a consultant, applying academic knowledge to real-world infrastructure projects.</span> -->
+        </p>
+
+        <div class="links-row">
+        <!-- <a class="link-pill link-pill--cv" href="docs/Siphamandla_Masondo_CV.pdf" target="_blank" rel="noopener">CV</a> -->
+        <!-- <a class="link-pill link-pill--linkedin" href="https://www.linkedin.com/in/siphamandla-masondo-b76402388/" target="_blank" rel="noopener">LinkedIn</a> -->
+        <a class="link-pill link-pill--email" href="mailto:sphamasondo04@gmail.com">Email</a>
+        </div>
+    </section>
+    </main>
+
+    <footer>
+    <p>© 2026 Siphamandla Masondo</p>
+    </footer>
+
+    <script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const storedTheme = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const theme = storedTheme || (prefersDark ? 'dark' : 'light');
+    const root = document.documentElement;
+    const applyTheme = selected => {
+        root.dataset.theme = selected;
+        themeToggle.classList.toggle('theme-dark', selected === 'dark');
+        themeToggle.classList.toggle('theme-light', selected === 'light');
+        localStorage.setItem('theme', selected);
+    };
+    applyTheme(theme);
+    themeToggle.addEventListener('click', () => applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+    </script>
     </body>
     </html>
