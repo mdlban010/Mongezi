@@ -1,19 +1,30 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>T-shirt</title>
-</head>
-<body>
-    <header>
-        <h1>Choose your T-Shirt</h1>
-    </header>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>T-Shirt Customizer</title>
+    </head>
+    <body>
+    <h1>Design your T-shirt</h1>
 
-    <main>
-        <section>
-            <h2>Section Heading</h2>
-        </section>
-    </main>
-</body>
-</html>
+    <div id="customizer">
+
+        <!-- Preview: the shirt + design will be drawn here later -->
+        <div id="preview">
+        <canvas id="shirt-canvas" width="600" height="600"></canvas>
+        </div>
+
+        <!-- Controls -->
+        <div id="controls">
+        <div id="colour-options"><h3>Colour</h3></div>
+        <div id="design-options"><h3>Design</h3></div>
+        <div id="size-options"><h3>Size</h3></div>
+        <button id="download-btn">Download</button>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+    </body>
+    </html>
