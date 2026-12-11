@@ -1,44 +1,188 @@
 <!DOCTYPE html>
-    <html lang="en">
-    <head>
+<html lang="en">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>T-SHIRTS WAYA WAYA</title>
+    <title>T-Shirts Waya Waya</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
+</head>
+<body>
+    <nav aria-label="Main navigation">
+        <a class="nav-logo" href="index.html" aria-label="T-Shirts Waya Waya home">
+            <i class="fa-solid fa-shirt" aria-hidden="true"></i>
+        </a>
 
-    <nav>
-    <!-- <a class="nav-logo" href="index.html">T-SHIRTS</a> -->
-    <ul class="nav-links">
-        <li><a href="index.html" class="active">Home</a></li>
-    </ul>
-    <div class="nav-actions">
-        <button id="theme-toggle" class="link-pill link-pill--theme" type="button" aria-label="Toggle theme"></button>
-    </div>
+        <ul class="nav-links">
+            <li><a href="#customizer" class="active">Design Studio</a></li>
+            <li><a href="#shop">Shop Designs</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <button id="theme-toggle" class="link-pill link-pill--theme" type="button" aria-label="Toggle theme"></button>
+        </div>
     </nav>
 
     <main>
-    <section class="hero">
-        <div class="hero-photo">
-        <!-- <img src="docs/images/masondo_profile_pic.png" alt="Siphamandla Masondo"> -->
-        </div>
-        <h1 class="hero-name"></h1>
-        <p class="hero-description">
-        <!-- <span class="hero-line hero-line--first">Final Year (Honours) student in <strong>Civil Engineering</strong> at the University of Cape Town.</span> -->
-        </p>
+        <section class="customizer-section" id="customizer">
+            <div class="section-heading-row">
+                <div>
+                    <p class="eyebrow">CREATE YOUR OWN</p>
+                    <h1>Design your <em>T-shirt</em></h1>
+                </div>
+                <p class="step-indicator"><span>01</span> / 02</p>
+            </div>
 
-        <div class="links-row">
-        <!-- <a class="link-pill link-pill--email" href="mailto:sphamasondo04@gmail.com">Email</a> -->
-        </div>
-    </section>
+            <div class="studio-layout">
+                <aside class="design-options panel-card" aria-label="Design options">
+                    <h2>Add a design</h2>
+
+                    <div class="option-group">
+                        <p class="option-label">Choose artwork</p>
+                        <div class="artwork-options">
+                            <button class="artwork-option active" type="button" data-art="wave" aria-label="Wave artwork"><span>≈</span></button>
+                            <button class="artwork-option" type="button" data-art="smile" aria-label="Smile artwork"><span>☻</span></button>
+                            <button class="artwork-option" type="button" data-art="flower" aria-label="Flower artwork"><span>✿</span></button>
+                            <button class="artwork-option" type="button" data-art="star" aria-label="Star artwork"><span>★</span></button>
+                        </div>
+                    </div>
+
+                    <label class="option-group">
+                        <span class="option-label">Or add your text</span>
+                        <input id="shirt-text" class="text-input" type="text" maxlength="18" placeholder="Type something">
+                    </label>
+
+                    <label class="option-group">
+                        <span class="option-label">Upload artwork</span>
+                        <span class="upload-button"><i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i> Choose file</span>
+                        <input id="artwork-upload" type="file" accept="image/png,image/jpeg,image/svg+xml" hidden>
+                    </label>
+                </aside>
+
+                <div class="tshirt-preview" aria-label="T-shirt preview">
+                    <div class="preview-toolbar">
+                        <span><span class="status-dot"></span> Live preview</span>
+                        <span id="preview-garment-name">Chalk / Medium</span>
+                    </div>
+
+                    <div class="shirt-wrap" id="shirt-preview">
+                        <div class="shirt-sleeve shirt-sleeve-left"></div>
+                        <div class="shirt-sleeve shirt-sleeve-right"></div>
+                        <div class="shirt-body">
+                            <div class="shirt-collar"></div>
+                            <div class="shirt-print" id="shirt-print">
+                                <span class="print-art" id="print-art">≈</span>
+                                <span class="print-text" id="print-text"></span>
+                                <img id="print-upload" alt="Uploaded design">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="preview-footer">
+                        <span>Front print area</span>
+                        <button id="reset-design" class="text-button" type="button"><i class="fa-solid fa-arrow-rotate-left" aria-hidden="true"></i> Reset</button>
+                    </div>
+                </div>
+
+                <aside class="custom-controls panel-card" aria-label="T-shirt settings">
+                    <h2>T-shirt details</h2>
+
+                    <div class="option-group">
+                        <div class="control-heading">
+                            <span class="option-label">Colour</span>
+                            <span id="selected-colour-name">Chalk</span>
+                        </div>
+                        <div class="colour-options" aria-label="T-shirt colour">
+                            <button class="colour-swatch active" type="button" data-colour="chalk" data-name="Chalk" style="--swatch:#f2efe5" aria-label="Chalk"></button>
+                            <button class="colour-swatch" type="button" data-colour="sage" data-name="Sage" style="--swatch:#9caf98" aria-label="Sage"></button>
+                            <button class="colour-swatch" type="button" data-colour="poppy" data-name="Poppy" style="--swatch:#cb5a3d" aria-label="Poppy"></button>
+                            <button class="colour-swatch" type="button" data-colour="ink" data-name="Ink" style="--swatch:#252e3b" aria-label="Ink"></button>
+                        </div>
+                    </div>
+
+                    <div class="option-group">
+                        <span class="option-label">Size</span>
+                        <div class="size-options">
+                            <button type="button" data-size="XS">XS</button>
+                            <button type="button" data-size="S">S</button>
+                            <button class="active" type="button" data-size="M">M</button>
+                            <button type="button" data-size="L">L</button>
+                            <button type="button" data-size="XL">XL</button>
+                        </div>
+                    </div>
+
+                    <div class="price-row">
+                        <div>
+                            <span>Custom T-shirt</span>
+                            <strong id="custom-price">R 249</strong>
+                        </div>
+                        <button id="add-custom" class="primary-button" type="button">Add to bag</button>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <section class="shop-section" id="shop">
+            <div class="shop-heading">
+                <div>
+                    <p class="eyebrow">READY TO WEAR</p>
+                    <h2>Popular designs</h2>
+                </div>
+                <p>Choose a design, then select your colour and size.</p>
+            </div>
+
+            <div class="product-grid">
+                <article class="product-card">
+                    <div class="product-preview product-preview--sun">
+                        <div class="mini-shirt mini-shirt--chalk"><div class="mini-collar"></div><span class="mini-design sun-design">SUN<br><small>STATE</small></span></div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title-row"><div><h3>Sun State</h3><p>Organic cotton</p></div><strong>R 229</strong></div>
+                        <div class="product-controls">
+                            <div class="mini-colours"><button class="active" style="--swatch:#f2efe5" data-colour="chalk" aria-label="Chalk"></button><button style="--swatch:#9caf98" data-colour="sage" aria-label="Sage"></button><button style="--swatch:#252e3b" data-colour="ink" aria-label="Ink"></button></div>
+                            <select aria-label="Select size"><option>S</option><option>M</option><option>L</option><option>XL</option></select>
+                        </div>
+                        <button class="shop-button" type="button">Add to bag</button>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <div class="product-preview product-preview--wave">
+                        <div class="mini-shirt mini-shirt--sage"><div class="mini-collar"></div><span class="mini-design wave-design">〰<br><small>GOOD ENERGY</small></span></div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title-row"><div><h3>Good Energy</h3><p>Soft jersey</p></div><strong>R 219</strong></div>
+                        <div class="product-controls">
+                            <div class="mini-colours"><button style="--swatch:#f2efe5" data-colour="chalk" aria-label="Chalk"></button><button class="active" style="--swatch:#9caf98" data-colour="sage" aria-label="Sage"></button><button style="--swatch:#cb5a3d" data-colour="poppy" aria-label="Poppy"></button></div>
+                            <select aria-label="Select size"><option>S</option><option>M</option><option>L</option><option>XL</option></select>
+                        </div>
+                        <button class="shop-button" type="button">Add to bag</button>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <div class="product-preview product-preview--clover">
+                        <div class="mini-shirt mini-shirt--ink"><div class="mini-collar"></div><span class="mini-design clover-design">✿<br><small>GROW WELL</small></span></div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title-row"><div><h3>Grow Well</h3><p>Heavyweight cotton</p></div><strong>R 239</strong></div>
+                        <div class="product-controls">
+                            <div class="mini-colours"><button style="--swatch:#252e3b" data-colour="ink" aria-label="Ink"></button><button class="active" style="--swatch:#cb5a3d" data-colour="poppy" aria-label="Poppy"></button><button style="--swatch:#f2efe5" data-colour="chalk" aria-label="Chalk"></button></div>
+                            <select aria-label="Select size"><option>S</option><option>M</option><option>L</option><option>XL</option></select>
+                        </div>
+                        <button class="shop-button" type="button">Add to bag</button>
+                    </div>
+                </article>
+            </div>
+        </section>
     </main>
 
     <footer>
-    <p>© 2026 Mongezi Mzulwini</p>
+        <p>© 2026 T-Shirts Waya Waya</p>
     </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">Added to your bag</div>
     <script src="script.js" defer></script>
-    </body>
-    </html>
+</body>
+</html>
