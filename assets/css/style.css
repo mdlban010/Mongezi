@@ -566,7 +566,7 @@ footer {
   display: grid;
   grid-template-rows: 52px 1fr 52px;
   min-width: 0;
-  background: var(--accent-light);
+  background: #e2e6e9;
 }
 
 .preview-toolbar,
@@ -580,8 +580,8 @@ footer {
   font-weight: 700;
 }
 
-.preview-toolbar { border-bottom: 1px solid rgba(45, 90, 61, 0.08); }
-.preview-footer { border-top: 1px solid rgba(45, 90, 61, 0.08); }
+.preview-toolbar { border-bottom: 1px solid rgba(37, 46, 59, 0.08); }
+.preview-footer { border-top: 1px solid rgba(37, 46, 59, 0.08); }
 
 .status-dot {
   display: inline-block;
@@ -601,84 +601,46 @@ footer {
 }
 
 .shirt-wrap {
-  --shirt-colour: #f2efe5;
-  --shirt-shadow: #d4d0c4;
   position: relative;
   display: grid;
-  width: 290px;
-  height: 390px;
+  width: min(100%, 400px);
+  aspect-ratio: 1;
   place-items: center;
   justify-self: center;
   align-self: center;
-  filter: drop-shadow(0 18px 18px rgba(38, 47, 40, 0.12));
 }
 
-.shirt-body {
-  position: relative;
-  z-index: 2;
-  width: 220px;
-  height: 342px;
-  border-radius: 38px 38px 18px 18px;
-  background: linear-gradient(100deg, var(--shirt-shadow), var(--shirt-colour) 18%, var(--shirt-colour) 80%, var(--shirt-shadow));
-  clip-path: polygon(17% 0, 83% 0, 100% 12%, 88% 100%, 12% 100%, 0 12%);
-}
-
-.shirt-sleeve {
-  position: absolute;
-  z-index: 1;
-  top: 49px;
-  width: 105px;
-  height: 150px;
-  background: linear-gradient(135deg, var(--shirt-shadow), var(--shirt-colour));
-}
-
-.shirt-sleeve-left { left: 0; clip-path: polygon(100% 0, 72% 100%, 0 82%, 30% 17%); transform: rotate(-8deg); }
-.shirt-sleeve-right { right: 0; clip-path: polygon(0 0, 28% 100%, 100% 82%, 70% 17%); transform: rotate(8deg); }
-
-.shirt-wrap[data-colour="sage"] { --shirt-colour: #9caf98; --shirt-shadow: #7f947a; }
-.shirt-wrap[data-colour="poppy"] { --shirt-colour: #cb5a3d; --shirt-shadow: #a64531; }
-.shirt-wrap[data-colour="ink"] { --shirt-colour: #252e3b; --shirt-shadow: #161c24; }
-
-.shirt-collar {
-  position: absolute;
-  z-index: 4;
-  top: -2px;
-  left: 50%;
-  width: 82px;
-  height: 43px;
-  border: 7px solid rgba(255, 255, 255, 0.38);
-  border-top: 0;
-  border-radius: 0 0 50% 50%;
-  transform: translateX(-50%);
+.shirt-product-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .shirt-print {
   position: absolute;
   z-index: 5;
-  top: 112px;
+  top: 36%;
   left: 50%;
   display: flex;
-  width: 125px;
-  height: 120px;
+  width: 36%;
+  height: 30%;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: #252e3b;
+  color: #f8f5e9;
   text-align: center;
   transform: translateX(-50%);
 }
 
-.shirt-wrap[data-colour="ink"] .shirt-print,
-.shirt-wrap[data-colour="poppy"] .shirt-print { color: #f8f5e9; }
-
 .print-art {
   font-family: Georgia, serif;
-  font-size: 62px;
+  font-size: clamp(38px, 5vw, 62px);
   line-height: 0.8;
 }
 
 .print-text {
-  max-width: 115px;
+  max-width: 100%;
   margin-top: 8px;
   font-family: var(--font-body);
   font-size: 12px;
@@ -693,8 +655,7 @@ footer {
 .control-heading { display: flex; align-items: center; justify-content: space-between; }
 .control-heading span:last-child { color: var(--text); font-size: 10px; }
 
-.colour-swatch,
-.mini-colours button {
+.colour-swatch {
   width: 28px;
   height: 28px;
   padding: 0;
@@ -705,8 +666,9 @@ footer {
   cursor: pointer;
 }
 
-.colour-swatch.active,
-.mini-colours button.active { box-shadow: 0 0 0 2px var(--accent); }
+.colour-swatch--static { display: inline-block; cursor: default; }
+
+.colour-swatch.active { box-shadow: 0 0 0 2px var(--accent); }
 
 .size-options button {
   height: 36px;
@@ -780,56 +742,20 @@ footer {
   display: grid;
   height: 300px;
   place-items: center;
-  background: #edf0e8;
+  overflow: hidden;
+  background: #e2e6e9;
 }
 
-.product-preview--wave { background: #ece9df; }
-.product-preview--clover { background: #dfe7dc; }
-
-.mini-shirt {
-  --mini-colour: #f2efe5;
-  --mini-shadow: #d1cdbf;
-  position: relative;
-  width: 190px;
-  height: 238px;
-  border-radius: 28px 28px 12px 12px;
-  background: linear-gradient(100deg, var(--mini-shadow), var(--mini-colour) 18%, var(--mini-colour) 82%, var(--mini-shadow));
-  clip-path: polygon(20% 0, 80% 0, 100% 18%, 86% 100%, 14% 100%, 0 18%);
-  filter: drop-shadow(0 15px 12px rgba(38, 47, 40, 0.12));
+.product-photo {
+  display: block;
+  width: min(100%, 300px);
+  height: 300px;
+  justify-self: center;
+  object-fit: contain;
 }
 
-.mini-shirt--sage { --mini-colour: #9caf98; --mini-shadow: #7f947a; }
-.mini-shirt--ink { --mini-colour: #252e3b; --mini-shadow: #161c24; }
-
-.mini-collar {
-  position: absolute;
-  top: -2px;
-  left: 50%;
-  width: 58px;
-  height: 30px;
-  border: 5px solid rgba(255, 255, 255, 0.38);
-  border-top: 0;
-  border-radius: 0 0 50% 50%;
-  transform: translateX(-50%);
-}
-
-.mini-design {
-  position: absolute;
-  top: 94px;
-  left: 50%;
-  color: #252e3b;
-  font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 0.9;
-  text-align: center;
-  transform: translateX(-50%);
-}
-
-.mini-shirt--ink .mini-design { color: #f8f5e9; }
-.mini-design small { font-family: var(--font-body); font-size: 7px; letter-spacing: 1.5px; }
-.wave-design,
-.clover-design { font-size: 42px; }
+.product-preview--wave,
+.product-preview--clover { background: #e2e6e9; }
 
 .product-info { padding: 16px; }
 .product-title-row { display: flex; align-items: start; justify-content: space-between; margin-bottom: 14px; }
@@ -843,9 +769,6 @@ footer {
   justify-content: space-between;
   margin-bottom: 12px;
 }
-
-.mini-colours { display: flex; gap: 7px; }
-.mini-colours button { width: 20px; height: 20px; }
 
 .product-controls select {
   height: 32px;
@@ -900,7 +823,7 @@ footer {
   nav { padding: 0 14px; }
   .section-heading-row h1 { font-size: 36px; }
   .step-indicator { display: none; }
-  .shirt-wrap { width: 260px; transform: scale(0.88); }
+  .shirt-wrap { width: min(100%, 360px); }
   .section-heading-row,
   .shop-heading { gap: 12px; }
 }

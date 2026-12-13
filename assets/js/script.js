@@ -40,7 +40,6 @@ if (themeToggle) {
     });
 }
 
-const shirtPreview = document.getElementById('shirt-preview');
 const printArt = document.getElementById('print-art');
 const printText = document.getElementById('print-text');
 const printUpload = document.getElementById('print-upload');
@@ -97,16 +96,6 @@ uploadInput.addEventListener('change', () => {
     reader.readAsDataURL(file);
 });
 
-document.querySelectorAll('.colour-swatch').forEach((button) => {
-    button.addEventListener('click', () => {
-        document.querySelectorAll('.colour-swatch').forEach((item) => item.classList.remove('active'));
-        button.classList.add('active');
-        shirtPreview.dataset.colour = button.dataset.colour;
-        selectedColourName.textContent = button.dataset.name;
-        updateGarmentName(button.dataset.name);
-    });
-});
-
 document.querySelectorAll('.size-options button').forEach((button) => {
     button.addEventListener('click', () => {
         document.querySelectorAll('.size-options button').forEach((item) => item.classList.remove('active'));
@@ -129,36 +118,17 @@ document.getElementById('reset-design').addEventListener('click', () => {
         item.classList.toggle('active', index === 0);
     });
 
-    document.querySelectorAll('.colour-swatch').forEach((item, index) => {
-        item.classList.toggle('active', index === 0);
-    });
-    delete shirtPreview.dataset.colour;
-    selectedColourName.textContent = 'Chalk';
+    selectedColourName.textContent = 'Ink';
 
     document.querySelectorAll('.size-options button').forEach((item) => {
         item.classList.toggle('active', item.dataset.size === 'M');
     });
     selectedSize = 'M';
-    updateGarmentName('Chalk');
+    updateGarmentName('Ink');
 });
 
 document.getElementById('add-custom').addEventListener('click', () => {
     showToast(`Custom T-shirt added — ${selectedSize} / ${selectedColourName.textContent}`);
-});
-
-document.querySelectorAll('.mini-colours').forEach((group) => {
-    group.addEventListener('click', (event) => {
-        const button = event.target.closest('button');
-        if (!button) return;
-        group.querySelectorAll('button').forEach((item) => item.classList.remove('active'));
-        button.classList.add('active');
-
-        const card = group.closest('.product-card');
-        const shirt = card.querySelector('.mini-shirt');
-        const colour = button.dataset.colour;
-        shirt.classList.remove('mini-shirt--chalk', 'mini-shirt--sage', 'mini-shirt--poppy', 'mini-shirt--ink');
-        shirt.classList.add(`mini-shirt--${colour}`);
-    });
 });
 
 document.querySelectorAll('.shop-button').forEach((button) => {
