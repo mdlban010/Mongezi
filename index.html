@@ -29,7 +29,7 @@
             <div class="section-heading-row">
                 <div>
                     <p class="eyebrow">CREATE YOUR OWN</p>
-                    <h1>Design your <em>T-shirt</em></h1>
+                    <h1><span class="heading-word">Design your</span> <em class="heading-word">T-shirt</em></h1>
                 </div>
                 <p class="step-indicator"><span>01</span> / 02</p>
             </div>
@@ -66,7 +66,7 @@
                         <span id="preview-garment-name">Ink / Medium</span>
                     </div>
 
-                    <div class="shirt-wrap" id="shirt-preview">
+                    <div class="shirt-wrap" id="shirt-preview" data-colour="ink">
                         <img class="shirt-product-image" src="assets/images/image.png" alt="Plain black T-shirt product photo">
                         <div class="shirt-print" id="shirt-print">
                             <span class="print-art" id="print-art">≈</span>
@@ -87,11 +87,17 @@
                     <div class="option-group">
                         <div class="control-heading">
                             <span class="option-label">Garment colour</span>
-                            <span id="selected-colour-name">Ink</span>
+                            <!-- <span id="selected-colour-name">Black</span> -->
                         </div>
-                        <div class="colour-options" aria-label="Selected garment colour">
-                            <span class="colour-swatch colour-swatch--static" style="--swatch:#252e3b" aria-label="Ink"></span>
+                        <div class="colour-options" role="group" aria-label="Available garment colours">
+                            <button class="colour-swatch active" type="button" data-garment-colour="ink" data-name="Ink" data-image="assets/images/image.png" aria-label="Ink, available" aria-pressed="true" style="--swatch:#252e3b">
+                                <span class="sr-only">Black, available</span>
+                            </button>
+                            <button class="colour-swatch is-unavailable" type="button" disabled aria-label="White, unavailable: blank white shirt image not added" title="Unavailable: add a blank white shirt photo to enable this colour" style="--swatch:#fff">
+                                <span class="sr-only">White, unavailable</span>
+                            </button>
                         </div>
+                        <!-- <p class="availability-note"><span>Ink available</span><span class="unavailable-label">White unavailable</span></p> -->
                     </div>
 
                     <div class="option-group">
@@ -114,6 +120,10 @@
                     </div>
                 </aside>
             </div>
+            <a class="scroll-cue" href="#shop">
+                <span>Scroll to discover</span>
+                <span class="scroll-cue-mark" aria-hidden="true"></span>
+            </a>
         </section>
 
         <section class="shop-section" id="shop">
@@ -125,8 +135,38 @@
                 <p>Choose a design, then select your size.</p>
             </div>
 
+            <div class="catalogue-filters" aria-label="Filter T-shirts">
+                <span class="filter-caption">Filter by</span>
+                <button id="stock-filter" class="stock-filter" type="button" aria-pressed="false">
+                    <span class="stock-indicator" aria-hidden="true"></span>
+                    In stock
+                </button>
+                <label class="filter-select-wrap">
+                    <span>Size</span>
+                    <select id="size-filter" aria-label="Filter by size">
+                        <option value="all">All sizes</option>
+                        <option value="S">S</option>
+                        <option value="M">M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                    </select>
+                </label>
+                <label class="filter-select-wrap">
+                    <span>Colour</span>
+                    <select id="colour-filter" aria-label="Filter by colour">
+                        <option value="all">All colours</option>
+                        <option value="white">White</option>
+                        <option value="black">Black</option>
+                        <option value="brown">Brown</option>
+                        <option value="dark-blue">Dark blue</option>
+                        <option value="peach">Peach</option>
+                        <option value="lime-green">Lime green</option>
+                    </select>
+                </label>
+            </div>
+
             <div class="product-grid">
-                <article class="product-card">
+                <article class="product-card" data-colours="white" data-sizes="S,M,L,XL" data-in-stock="true">
                     <div class="product-preview product-preview--sun">
                         <img class="product-photo" src="assets/images/image1.png" alt="White T-shirt with a large black graphic print">
                     </div>
@@ -139,7 +179,7 @@
                     </div>
                 </article>
 
-                <article class="product-card">
+                <article class="product-card" data-colours="black" data-sizes="S,M,L,XL" data-in-stock="true">
                     <div class="product-preview product-preview--wave">
                         <img class="product-photo" src="assets/images/image2.png" alt="Plain black T-shirt product photo">
                     </div>
@@ -152,7 +192,7 @@
                     </div>
                 </article>
 
-                <article class="product-card">
+                <article class="product-card" data-colours="black" data-sizes="S,M,L,XL" data-in-stock="true">
                     <div class="product-preview product-preview--clover">
                         <img class="product-photo" src="assets/images/image3.png" alt="Plain black T-shirt product photo">
                     </div>
@@ -165,6 +205,7 @@
                     </div>
                 </article>
             </div>
+            <p class="filter-empty-state" id="filter-empty-state" role="status" hidden>No T-shirts match these filters.</p>
         </section>
     </main>
 
